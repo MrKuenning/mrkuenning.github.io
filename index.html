@@ -373,7 +373,7 @@
 <body>
   <div class="container">
     <header>
-      <div class="hero-pill">Open Source Portfolio &bull; 13 Applications to make your life easier</div>
+      <div class="hero-pill">Open Source Portfolio &bull; 14 Applications to make your life easier</div>
       <h1>MrKuenning's Apps &amp; Tools</h1>
       <p class="subtitle">
         A collection of practical desktop utilities, local AI tools, media organizers, and web dashboards built to solve
@@ -388,7 +388,7 @@
 
     <section class="controls" aria-label="Filter applications">
       <div class="filter-group" id="filters">
-        <button class="filter-btn active" data-filter="all">All (13)</button>
+        <button class="filter-btn active" data-filter="all">All (14)</button>
         <button class="filter-btn" data-filter="photo">Photo &amp; Media</button>
         <button class="filter-btn" data-filter="ai">AI &amp; Creative</button>
         <button class="filter-btn" data-filter="utility">Utilities &amp; Automation</button>
@@ -414,6 +414,17 @@
 
   <script>
     const apps = [
+      {
+        name: "Photo & Slide Duplicate Finder",
+        repo: "https://github.com/MrKuenning/Duplicate-Photo-Finder",
+        language: "Python",
+        category: "photo",
+        categoryLabel: "Photo & Media",
+        screenshot: "https://raw.githubusercontent.com/mrkuenning/Duplicate-Photo-Finder/main/app/assets/app_icon.png",
+        isIcon: true,
+        what: "A local PyQt6 + OpenCLIP desktop app for finding duplicate or visually similar scanned photos and slides, grouping visual events, and batch-writing lossless EXIF dates.",
+        why: "Spot duplicates even across different DPIs, crops, rotations, or exposures, rank copies by quality, and safely quarantine rejects or propagate dates across photo events."
+      },
       {
         name: "AI Face Tagger",
         repo: "https://github.com/MrKuenning/AI-Face-Tagger",
