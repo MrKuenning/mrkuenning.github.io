@@ -423,8 +423,8 @@
         language: "Python",
         category: "photo",
         categoryLabel: "Photo & Media",
-        screenshot: "https://github.com/user-attachments/assets/a1be805d-17db-442e-aff9-bc7ba6894710",
-        isIcon: false,
+        screenshot: "https://raw.githubusercontent.com/mrkuenning/Drive-Gallery/main/DRIVE_ROOT/%5BGallery%20Data%5D/assets/icon.png",
+        isIcon: true,
         what: "A standalone, portable photo and home video gallery generator designed specifically for thumb drives and external hard drives.",
         why: "Works instantly on Windows, macOS, and Linux with zero installation and 100% offline privacy—just plug in your drive and browse."
       },
@@ -467,8 +467,8 @@
         language: "Python",
         category: "photo",
         categoryLabel: "Photo & Media",
-        screenshot: "https://github.com/user-attachments/assets/094fc566-1f74-4bc6-87d9-cc0a242937e",
-        isIcon: false,
+        screenshot: "https://raw.githubusercontent.com/mrkuenning/ScanSlicer/main/assets/icon.png",
+        isIcon: true,
         what: "Automatically detects and slices individual photographs from a multi-photo flatbed scanner bed scan.",
         why: "Save hours of manual cropping when digitizing stacks of physical prints—scan 3–5 photos at once and split them cleanly."
       },
@@ -597,7 +597,7 @@
       grid.innerHTML = filtered.map(app => `
         <article class="card">
           <div class="card-media ${app.isIcon ? 'is-icon' : ''}" data-img="${app.screenshot}" data-alt="${app.name} screenshot">
-            <img src="${app.screenshot}" alt="${app.name} screenshot" loading="lazy" />
+            <img src="${app.screenshot}" alt="${app.name} screenshot" loading="lazy" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, rgba(99,102,241,0.22), rgba(56,189,248,0.12))'; this.parentElement.style.cursor='default';" />
             <span class="lang-badge">${app.language}</span>
           </div>
           <div class="card-body">
