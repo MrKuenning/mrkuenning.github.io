@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MrKuenning — Apps &amp; Open Source Tools</title>
+  <meta name="description" content="A showcase of open-source desktop, web, and AI-powered applications built by MrKuenning." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elevated: #121826;
+      --bg-card: rgba(20, 27, 45, 0.75);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(99, 102, 241, 0.45);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #38bdf8;
+      --badge-bg: rgba(99, 102, 241, 0.14);
+      --badge-text: #a5b4fc;
+      --radius: 16px;
+      --shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.10), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: var(--badge-text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 60%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #4f46e5);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.45);
+    }
+
+    /* Controls: Search & Filter */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.7);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 24px;
+      padding-bottom: 64px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background: #070a12;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card-media.is-icon img {
+      object-fit: contain;
+      padding: 28px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.03);
+    }
+
+    .lang-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 15, 25, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 20px 22px 22px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .category-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-2);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .card-why {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 18px;
+    }
+
+    .card-why strong {
+      color: #fff;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f8fafc;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .repo-link:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5, 8, 15, 0.9);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 44px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 44px 0 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="hero-pill">Open Source Portfolio &bull; 15 Applications</div>
+      <h1>MrKuenning's Apps &amp; Tools</h1>
+      <p class="subtitle">
+        A collection of practical desktop utilities, local AI tools, media organizers, and web dashboards built to solve real-world workflows cleanly and locally.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://github.com/MrKuenning" target="_blank" rel="noopener noreferrer">
+          View GitHub Profile &rarr;
+        </a>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Filter applications">
+      <div class="filter-group" id="filters">
+        <button class="filter-btn active" data-filter="all">All (15)</button>
+        <button class="filter-btn" data-filter="photo">Photo &amp; Media</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; Creative</button>
+        <button class="filter-btn" data-filter="utility">Utilities &amp; Automation</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Search apps, languages, or features..." aria-label="Search apps" />
+      </div>
+    </section>
+
+    <main class="grid" id="appGrid"></main>
+
+    <footer>
+      Built for <a href="https://github.com/MrKuenning" target="_blank" rel="noopener noreferrer" style="color: var(--badge-text); text-decoration: underline;">@MrKuenning</a> &bull; Click any screenshot to enlarge.
+    </footer>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="Enlarged app screenshot" />
+  </div>
+
+  <script>
+    const apps = [
+      {
+        name: "AI Face Tagger",
+        repo: "https://github.com/MrKuenning/AI-Face-Tagger",
+        language: "Python",
+        category: "photo",
+        categoryLabel: "Photo & Media",
+        screenshot: "https://github.com/user-attachments/assets/31c6cd27-03c6-4429-b518-0d3b28a054c4",
+        isIcon: false,
+        what: "A PyQt6 desktop app that replicates Picasa-style face detection, clustering, and adaptive people suggestions using local InsightFace models.",
+        why: "Tag thousands of family photos offline with GPU/CPU acceleration while writing universal standard face metadata and preserving original file timestamps."
+      },
+      {
+        name: "Drive Gallery",
+        repo: "https://github.com/MrKuenning/Drive-Gallery",
+        language: "Python",
+        category: "photo",
+        categoryLabel: "Photo & Media",
+        screenshot: "https://github.com/user-attachments/assets/a1be805d-17db-442e-aff9-bc7ba6894710",
+        isIcon: false,
+        what: "A standalone, portable photo and home video gallery generator designed specifically for thumb drives and external hard drives.",
+        why: "Works instantly on Windows, macOS, and Linux with zero installation and 100% offline privacy—just plug in your drive and browse."
+      },
+      {
+        name: "Auto Photo Tagger",
+        repo: "https://github.com/MrKuenning/Auto-Photo-Tagger",
+        language: "Python",
+        category: "photo",
+        categoryLabel: "Photo & Media",
+        screenshot: "https://github.com/user-attachments/assets/80cd06b2-abbc-46ba-b7d1-6da51ffb4a5f",
+        isIcon: false,
+        what: "An AI-powered desktop app for intelligent image analysis, booru-style tag classification, and safe metadata embedding using ONNX Runtime.",
+        why: "Automatically organize and standardize large image libraries locally with modern vision models (SwinV2, ConvNeXt, ViT) without cloud uploads."
+      },
+      {
+        name: "Face Tag Fixer",
+        repo: "https://github.com/MrKuenning/Face-Tag-Fixer",
+        language: "Python",
+        category: "photo",
+        categoryLabel: "Photo & Media",
+        screenshot: "https://raw.githubusercontent.com/mrkuenning/Face-Tag-Fixer/main/assets/app_icon.png",
+        isIcon: true,
+        what: "A PyQt6 desktop utility for viewing, editing, syncing, and stripping Picasa (XMP-mwg-rs) and Standard/Windows (XMP-MP) face tags.",
+        why: "Bridge compatibility gaps between legacy Picasa face tags and modern photo managers while automatically preserving the oldest file dates."
+      },
+      {
+        name: "Photo Date Changer",
+        repo: "https://github.com/MrKuenning/Photo-Date-Changer",
+        language: "Python",
+        category: "photo",
+        categoryLabel: "Photo & Media",
+        screenshot: "https://raw.githubusercontent.com/mrkuenning/Photo-Date-Changer/main/assets/icon.png",
+        isIcon: true,
+        what: "A fast PyQt6 desktop tool for setting dates on old scanned photos—individually or in batches—by decade, year, month, or exact day.",
+        why: "Makes organizing digitized family photo archives effortless when you only know an approximate era or year."
+      },
+      {
+        name: "ScanSlicer",
+        repo: "https://github.com/MrKuenning/ScanSlicer",
+        language: "Python",
+        category: "photo",
+        categoryLabel: "Photo & Media",
+        screenshot: "https://github.com/user-attachments/assets/094fc566-1f74-4bc6-87d9-cc0a242937e",
+        isIcon: false,
+        what: "Automatically detects and slices individual photographs from a multi-photo flatbed scanner bed scan.",
+        why: "Save hours of manual cropping when digitizing stacks of physical prints—scan 3–5 photos at once and split them cleanly."
+      },
+      {
+        name: "AI Photo Frame 2",
+        repo: "https://github.com/MrKuenning/AI-Photo-Frame-2",
+        language: "Python / React",
+        category: "ai",
+        categoryLabel: "AI & Creative",
+        screenshot: "https://github.com/user-attachments/assets/703f98bf-126a-4840-9604-c0231d6a9954",
+        isIcon: false,
+        what: "A modern web-based photo and video frame rebuilt with React + Vite and a FastAPI + SQLite backend for real-time folder monitoring.",
+        why: "Turn a second monitor into a live, auto-refreshing gallery for your AI-generated images and videos with smart NSFW filtering."
+      },
+      {
+        name: "AI Photo Frame",
+        repo: "https://github.com/MrKuenning/AI-Photo-Frame",
+        language: "JavaScript",
+        category: "ai",
+        categoryLabel: "AI & Creative",
+        screenshot: "https://github.com/user-attachments/assets/d3fff599-33b1-4330-94cd-2ef67f87129f",
+        isIcon: false,
+        what: "The original lightweight, glassmorphism web photo/video frame that watches a folder and updates in real time.",
+        why: "Simple, zero-fuss way to display newly generated AI art and videos on a spare screen as they finish rendering."
+      },
+      {
+        name: "Lora Model Manager 2",
+        repo: "https://github.com/MrKuenning/Lora-Model-Manager-2",
+        language: "Vue",
+        category: "ai",
+        categoryLabel: "AI & Creative",
+        screenshot: "https://github.com/user-attachments/assets/434732d1-12c4-4dfc-a2dc-5bb15ca6ccbc",
+        isIcon: false,
+        what: "A Vue-rebuilt web application for organizing, renaming, and managing thousands of AI LoRA and Checkpoint models with Civitai metadata.",
+        why: "Keep massive local Stable Diffusion / AI model libraries tidy with visual thumbnails, trigger words, and fast search."
+      },
+      {
+        name: "Lora Model Manager",
+        repo: "https://github.com/MrKuenning/Lora-Model-Manager",
+        language: "JavaScript",
+        category: "ai",
+        categoryLabel: "AI & Creative",
+        screenshot: "https://github.com/user-attachments/assets/434732d1-12c4-4dfc-a2dc-5bb15ca6ccbc",
+        isIcon: false,
+        what: "Web-based manager for organizing large collections of LoRA and Checkpoint models, thumbnails, and Civitai metadata.",
+        why: "Quickly browse, rename, and sync model details in one place instead of digging through nested folders."
+      },
+      {
+        name: "Wan2GP HideUI",
+        repo: "https://github.com/MrKuenning/Wan2GP-HideUI",
+        language: "Python",
+        category: "ai",
+        categoryLabel: "AI & Creative",
+        screenshot: "https://github.com/user-attachments/assets/31014e63-4421-4a67-8f9f-cd99f5311ffa",
+        isIcon: false,
+        what: "A plugin for WAN2GP that adds a floating menu to toggle UI element visibility, presets, and compact mode.",
+        why: "Declutter your WAN2GP workspace with Normal and Edit modes so you can focus on the controls you actually use."
+      },
+      {
+        name: "STL Painter",
+        repo: "https://github.com/MrKuenning/STL-Painter",
+        language: "JavaScript",
+        category: "ai",
+        categoryLabel: "AI & Creative",
+        screenshot: "https://github.com/user-attachments/assets/d21eaf50-c02c-4cd1-be56-b7987bf6dfb8",
+        isIcon: false,
+        what: "A browser-based, client-side tool to project 2D images, logos, and graphics directly onto 3D STL meshes and export multi-color .3MF files.",
+        why: "Prepare multi-color 3D prints for Bambu Studio and Bambu Lab printers right in your browser with no installation required."
+      },
+      {
+        name: "OrchestratorUI",
+        repo: "https://github.com/MrKuenning/OrchestratorUI",
+        language: "JavaScript",
+        category: "utility",
+        categoryLabel: "Utilities & Automation",
+        screenshot: "https://github.com/user-attachments/assets/44705f45-895c-40a5-8cf3-f92da617bd54",
+        isIcon: false,
+        what: "A web-based process manager and orchestrator to launch, monitor, and control local scripts, workers, and web UIs from one dashboard.",
+        why: "Replace a messy sea of open terminal windows with a single unified control panel and centralized log viewer."
+      },
+      {
+        name: "PPT Song Embed",
+        repo: "https://github.com/MrKuenning/PPT-Song-Embed",
+        language: "Python",
+        category: "utility",
+        categoryLabel: "Utilities & Automation",
+        screenshot: "https://github.com/user-attachments/assets/547db27e-2473-4d5f-9acc-7d21adc2087b",
+        isIcon: false,
+        what: "A Windows utility that selects songs from The Paperless Hymnal, picks specific verses, and embeds them into a master PowerPoint.",
+        why: "Build Sunday service slideshows in seconds—and even inject on-the-fly songs into an active presentation."
+      },
+      {
+        name: "VISCA Camera Person Tracking",
+        repo: "https://github.com/MrKuenning/VISCA-Camera-Person-Tracking",
+        language: "Python",
+        category: "utility",
+        categoryLabel: "Utilities & Automation",
+        screenshot: "https://github.com/user-attachments/assets/2983b2e5-8b4c-4a66-87da-92c774f52141",
+        isIcon: false,
+        what: "A PyQt6 desktop app for smooth, automated speaker framing on VISCA-over-IP PTZ cameras (like Sony SRG-300SE) over RTSP.",
+        why: "Automate camera pan/tilt/zoom tracking for live streams, churches, and presentations without a dedicated camera operator."
+      }
+    ];
+
+    const grid = document.getElementById("appGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    function renderApps() {
+      const filtered = apps.filter(app => {
+        const matchesFilter = activeFilter === "all" || app.category === activeFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q ||
+          app.name.toLowerCase().includes(q) ||
+          app.language.toLowerCase().includes(q) ||
+          app.what.toLowerCase().includes(q) ||
+          app.why.toLowerCase().includes(q);
+        return matchesFilter && matchesSearch;
+      });
+
+      grid.innerHTML = filtered.map(app => `
+        <article class="card">
+          <div class="card-media ${app.isIcon ? 'is-icon' : ''}" data-img="${app.screenshot}" data-alt="${app.name} screenshot">
+            <img src="${app.screenshot}" alt="${app.name} screenshot" loading="lazy" />
+            <span class="lang-badge">${app.language}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="category-tag">${app.categoryLabel}</span>
+            </div>
+            <h2 class="card-title">${app.name}</h2>
+            <p class="card-desc">${app.what}</p>
+            <div class="card-why"><strong>Why use it:</strong> ${app.why}</div>
+            <div class="card-footer">
+              <a class="repo-link" href="${app.repo}" target="_blank" rel="noopener noreferrer">
+                View on GitHub &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".card-media").forEach(el => {
+        el.addEventListener("click", () => {
+          lightboxImg.src = el.dataset.img;
+          lightboxImg.alt = el.dataset.alt;
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+        });
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderApps();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderApps();
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) {
+        lightbox.click();
+      }
+    });
+
+    renderApps();
+  </script>
+</body>
+</html>
