@@ -10,7 +10,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 - **GitHub:** https://github.com/MrKuenning/Duplicate-Photo-Finder
 - **Releases:** https://github.com/MrKuenning/Duplicate-Photo-Finder/releases
 - **Logo:** https://raw.githubusercontent.com/mrkuenning/Duplicate-Photo-Finder/main/app/assets/app_icon.png
-- **Screenshot:** None
+- **Screenshot:** https://github.com/user-attachments/assets/267d3aaf-7dd0-42d7-ac64-859b337d8d41
 - **Language:** Python
 - **Description:** A local PyQt6 + OpenCLIP desktop app for finding duplicate or visually similar scanned photos and slides, grouping visual events, and batch-writing lossless EXIF dates. Spot duplicates even across different DPIs, crops, rotations, or exposures, rank copies by quality, and safely quarantine rejects.
 - **Key Features:**
@@ -36,7 +36,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 - **GitHub:** https://github.com/MrKuenning/Drive-Gallery
 - **Releases:** https://github.com/MrKuenning/Drive-Gallery/releases
 - **Logo:** https://raw.githubusercontent.com/mrkuenning/Drive-Gallery/main/DRIVE_ROOT/%5BGallery%20Data%5D/assets/icon.png
-- **Screenshot:** None
+- **Screenshot:** https://github.com/user-attachments/assets/a1be805d-17db-442e-aff9-bc7ba6894710
 - **Language:** Python
 - **Description:** A standalone, portable photo and home video gallery generator designed specifically for thumb drives and external hard drives. Works instantly on Windows, macOS, and Linux with zero installation and 100% offline privacy.
 - **Key Features:**

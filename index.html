@@ -213,21 +213,60 @@
     .card-media {
       position: relative;
       width: 100%;
-      height: 205px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.08));
+      height: 185px;
+      background: radial-gradient(circle at center, rgba(99, 102, 241, 0.18) 0%, rgba(11, 15, 25, 0.9) 75%);
       overflow: hidden;
-      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-bottom: 1px solid var(--border);
     }
 
-    .card-media img.screenshot-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .card-media img.header-logo {
+      max-width: 120px;
+      max-height: 120px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
       transition: transform 0.3s ease;
     }
 
-    .card:hover .card-media img.screenshot-img {
+    .card:hover .card-media img.header-logo {
+      transform: scale(1.06);
+    }
+
+    .header-logo-fallback {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.35);
+    }
+
+    .card-screenshot-wrap {
+      margin-bottom: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #070a12;
+      cursor: zoom-in;
+      height: 150px;
+    }
+
+    .card-screenshot-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .card-screenshot-wrap:hover img {
       transform: scale(1.03);
     }
 
@@ -613,7 +652,7 @@
         category: "photo",
         categoryLabel: "Photo & Media",
         logo: "https://raw.githubusercontent.com/mrkuenning/Duplicate-Photo-Finder/main/app/assets/app_icon.png",
-        screenshot: "",
+        screenshot: "https://github.com/user-attachments/assets/267d3aaf-7dd0-42d7-ac64-859b337d8d41",
         what: "A local PyQt6 + OpenCLIP desktop app for finding duplicate or visually similar scanned photos and slides, grouping visual events, and batch-writing lossless EXIF dates.",
         why: "Spot duplicates even across different DPIs, crops, rotations, or exposures, rank copies by quality, and safely quarantine rejects.",
         features: [
@@ -649,7 +688,7 @@
         category: "photo",
         categoryLabel: "Photo & Media",
         logo: "https://raw.githubusercontent.com/mrkuenning/Drive-Gallery/main/DRIVE_ROOT/%5BGallery%20Data%5D/assets/icon.png",
-        screenshot: "",
+        screenshot: "https://github.com/user-attachments/assets/a1be805d-17db-442e-aff9-bc7ba6894710",
         what: "A standalone, portable photo and home video gallery generator designed specifically for thumb drives and external hard drives.",
         why: "Works instantly on Windows, macOS, and Linux with zero installation and 100% offline privacy—just plug in your drive and browse.",
         features: [
@@ -931,6 +970,13 @@
       return `<div class="app-logo-fallback">${app.initials}</div>`;
     }
 
+    function headerLogoHtml(app) {
+      if (app.logo) {
+        return `<img class="header-logo" src="${app.logo}" alt="${app.name} logo" onerror="this.outerHTML='<div class=\\'header-logo-fallback\\'>${app.initials}</div>'" />`;
+      }
+      return `<div class="header-logo-fallback">${app.initials}</div>`;
+    }
+
     function openLightbox(src, alt) {
       if (!src) return;
       lightboxImg.src = src;
@@ -957,7 +1003,7 @@
           </div>
         </div>
         <p class="card-desc">${app.what}</p>
-        <div class="card-why"><strong>Why use it:</strong> ${app.why}</div>
+        <div class="card-why"><strong>How I use it:</strong> ${app.why}</div>
         <div class="modal-section-title">Key Features</div>
         <ul class="feature-list">${featuresHtml}</ul>
         ${galleryHtml}
@@ -982,23 +1028,27 @@
         return matchesFilter && matchesSearch;
       });
 
-      grid.innerHTML = filtered.map((app, idx) => `
+      grid.innerHTML = filtered.map((app) => `
         <article class="card ${app.archived ? 'is-archived' : ''}">
-          <div class="card-media" data-img="${app.screenshot}" data-alt="${app.name} screenshot">
-            ${app.screenshot ? `<img class="screenshot-img" src="${app.screenshot}" alt="${app.name} screenshot" loading="lazy" onerror="this.style.display='none'; this.parentElement.style.cursor='default';" />` : ''}
+          <div class="card-media">
+            ${headerLogoHtml(app)}
             ${app.archived ? `<span class="archived-badge">Archived</span>` : ''}
             <span class="lang-badge">${app.language}</span>
           </div>
           <div class="card-body">
             <div class="card-header-row">
-              ${logoHtml(app)}
               <div class="card-title-wrap">
                 <span class="category-tag">${app.categoryLabel}</span>
                 <h2 class="card-title">${app.name}</h2>
               </div>
             </div>
             <p class="card-desc">${app.what}</p>
-            <div class="card-why"><strong>Why use it:</strong> ${app.why}</div>
+            <div class="card-why"><strong>How I use it:</strong> ${app.why}</div>
+            ${app.screenshot ? `
+              <div class="card-screenshot-wrap" data-img="${app.screenshot}" data-alt="${app.name} screenshot">
+                <img src="${app.screenshot}" alt="${app.name} screenshot" loading="lazy" onerror="this.parentElement.style.display='none';" />
+              </div>
+            ` : ''}
             <div class="card-footer">
               <a class="action-btn" href="${app.repo}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
               <a class="action-btn" href="${app.repo}/releases" target="_blank" rel="noopener noreferrer">Releases</a>
@@ -1008,7 +1058,7 @@
         </article>
       `).join("");
 
-      document.querySelectorAll(".card-media").forEach(el => {
+      document.querySelectorAll(".card-screenshot-wrap").forEach(el => {
         el.addEventListener("click", () => {
           if (el.dataset.img) openLightbox(el.dataset.img, el.dataset.alt);
         });
