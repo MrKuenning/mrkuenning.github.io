@@ -103,7 +103,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 
 ### AI Photo Frame 2
 - **GitHub:** https://github.com/MrKuenning/AI-Photo-Frame-2
-- **Releases:** https://github.com/MrKuenning/AI-Photo-Frame-2/releases
+- **Releases:** None (clone the repository to use)
 - **Logo:** None
 - **Screenshot:** https://github.com/user-attachments/assets/703f98bf-126a-4840-9604-c0231d6a9954
 - **Language:** Python / React
@@ -116,7 +116,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 
 ### Lora Model Manager 2
 - **GitHub:** https://github.com/MrKuenning/Lora-Model-Manager-2
-- **Releases:** https://github.com/MrKuenning/Lora-Model-Manager-2/releases
+- **Releases:** None (clone the repository to use)
 - **Logo:** None
 - **Screenshot:** https://github.com/user-attachments/assets/434732d1-12c4-4dfc-a2dc-5bb15ca6ccbc
 - **Language:** Vue
@@ -129,7 +129,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 
 ### STL Painter
 - **GitHub:** https://github.com/MrKuenning/STL-Painter
-- **Releases:** https://github.com/MrKuenning/STL-Painter/releases
+- **Releases:** None (clone the repository to use)
 - **Logo:** https://raw.githubusercontent.com/mrkuenning/STL-Painter/main/public/logo-256.png
 - **Screenshot:** https://github.com/user-attachments/assets/d21eaf50-c02c-4cd1-be56-b7987bf6dfb8
 - **Language:** JavaScript
@@ -146,7 +146,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 
 ### OrchestratorUI
 - **GitHub:** https://github.com/MrKuenning/OrchestratorUI
-- **Releases:** https://github.com/MrKuenning/OrchestratorUI/releases
+- **Releases:** None (clone the repository to use)
 - **Logo:** None
 - **Screenshot:** https://github.com/user-attachments/assets/44705f45-895c-40a5-8cf3-f92da617bd54
 - **Language:** JavaScript
@@ -189,7 +189,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 
 ### Wan2GP HideUI
 - **GitHub:** https://github.com/MrKuenning/Wan2GP-HideUI
-- **Releases:** https://github.com/MrKuenning/Wan2GP-HideUI/releases
+- **Releases:** None (clone the repository to use)
 - **Logo:** None
 - **Screenshot:** https://github.com/user-attachments/assets/31014e63-4421-4a67-8f9f-cd99f5311ffa
 - **Language:** Python
@@ -202,7 +202,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 
 ### SD-WebUI Reactor RTX 50
 - **GitHub:** https://github.com/MrKuenning/sd-webui-reactor-RTX50
-- **Releases:** https://github.com/MrKuenning/sd-webui-reactor-RTX50/releases
+- **Releases:** None (clone the repository to use)
 - **Logo:** None
 - **Screenshot:** None
 - **Language:** Python
@@ -218,7 +218,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 
 ### AI Photo Frame (v1)
 - **GitHub:** https://github.com/MrKuenning/AI-Photo-Frame
-- **Releases:** https://github.com/MrKuenning/AI-Photo-Frame/releases
+- **Releases:** None (clone the repository to use)
 - **Logo:** None
 - **Screenshot:** https://github.com/user-attachments/assets/d3fff599-33b1-4330-94cd-2ef67f87129f
 - **Language:** JavaScript
@@ -230,7 +230,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 
 ### Lora Model Manager (v1)
 - **GitHub:** https://github.com/MrKuenning/Lora-Model-Manager
-- **Releases:** https://github.com/MrKuenning/Lora-Model-Manager/releases
+- **Releases:** None (clone the repository to use)
 - **Logo:** None
 - **Screenshot:** https://github.com/user-attachments/assets/434732d1-12c4-4dfc-a2dc-5bb15ca6ccbc
 - **Language:** JavaScript

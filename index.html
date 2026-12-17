@@ -772,6 +772,7 @@
       },
       {
         name: "AI Photo Frame 2",
+        hasReleases: false,
         initials: "PF2",
         repo: "https://github.com/MrKuenning/AI-Photo-Frame-2",
         language: "Python / React",
@@ -790,6 +791,7 @@
       },
       {
         name: "Lora Model Manager 2",
+        hasReleases: false,
         initials: "LM2",
         repo: "https://github.com/MrKuenning/Lora-Model-Manager-2",
         language: "Vue",
@@ -808,6 +810,7 @@
       },
       {
         name: "STL Painter",
+        hasReleases: false,
         initials: "SP",
         repo: "https://github.com/MrKuenning/STL-Painter",
         language: "JavaScript",
@@ -826,6 +829,7 @@
       },
       {
         name: "OrchestratorUI",
+        hasReleases: false,
         initials: "OU",
         repo: "https://github.com/MrKuenning/OrchestratorUI",
         language: "JavaScript",
@@ -880,6 +884,7 @@
       },
       {
         name: "Wan2GP HideUI",
+        hasReleases: false,
         initials: "WH",
         repo: "https://github.com/MrKuenning/Wan2GP-HideUI",
         language: "Python",
@@ -898,6 +903,7 @@
       },
       {
         name: "SD-WebUI Reactor RTX 50",
+        hasReleases: false,
         initials: "RR",
         repo: "https://github.com/MrKuenning/sd-webui-reactor-RTX50",
         language: "Python",
@@ -915,6 +921,7 @@
       },
       {
         name: "AI Photo Frame (v1)",
+        hasReleases: false,
         initials: "PF1",
         repo: "https://github.com/MrKuenning/AI-Photo-Frame",
         language: "JavaScript",
@@ -933,6 +940,7 @@
       },
       {
         name: "Lora Model Manager (v1)",
+        hasReleases: false,
         initials: "LM1",
         repo: "https://github.com/MrKuenning/Lora-Model-Manager",
         language: "JavaScript",
@@ -1009,7 +1017,7 @@
         ${galleryHtml}
         <div class="modal-actions">
           <a class="action-btn" href="${app.repo}" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
-          <a class="action-btn" href="${app.repo}/releases" target="_blank" rel="noopener noreferrer">Releases &rarr;</a>
+          ${app.hasReleases !== false ? `<a class="action-btn" href="${app.repo}/releases" target="_blank" rel="noopener noreferrer">Releases &rarr;</a>` : ''}
         </div>
       `;
       detailsModal.classList.add("open");
@@ -1051,7 +1059,7 @@
             ` : ''}
             <div class="card-footer">
               <a class="action-btn" href="${app.repo}" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
-              <a class="action-btn" href="${app.repo}/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+              ${app.hasReleases !== false ? `<a class="action-btn" href="${app.repo}/releases" target="_blank" rel="noopener noreferrer">Releases</a>` : ''}
               <button class="action-btn expand-btn" data-index="${apps.indexOf(app)}">Details +</button>
             </div>
           </div>
