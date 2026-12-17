@@ -88,7 +88,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 - **GitHub:** https://github.com/MrKuenning/ScanSlicer
 - **Releases:** https://github.com/MrKuenning/ScanSlicer/releases
 - **Logo:** https://raw.githubusercontent.com/mrkuenning/ScanSlicer/main/assets/icon.png
-- **Screenshot:** None
+- **Screenshot:** https://github.com/user-attachments/assets/094fc566-1f74-4bc6-87d9-cc0a24a2937e
 - **Language:** Python
 - **Description:** Automatically detects and slices individual photographs from a multi-photo flatbed scanner bed scan. Save hours of manual cropping when digitizing stacks of physical prints—scan 3–5 photos at once and split them cleanly.
 - **Key Features:**
