@@ -62,7 +62,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 - **GitHub:** https://github.com/MrKuenning/Face-Tag-Fixer
 - **Releases:** https://github.com/MrKuenning/Face-Tag-Fixer/releases
 - **Logo:** https://raw.githubusercontent.com/mrkuenning/Face-Tag-Fixer/main/assets/app_icon.png
-- **Screenshot:** None
+- **Screenshot:** screenshots/face-tag-fixer-screenshot.jpg
 - **Language:** Python
 - **Description:** A PyQt6 desktop utility for viewing, editing, syncing, and stripping Picasa (`XMP-mwg-rs`) and Standard/Windows (`XMP-MP`) face tags. Bridge compatibility gaps between legacy Picasa face tags and modern photo managers while automatically preserving the oldest file dates.
 - **Key Features:**
@@ -75,7 +75,7 @@ A complete list of open-source applications, plugins, and archived projects by [
 - **GitHub:** https://github.com/MrKuenning/Photo-Date-Changer
 - **Releases:** https://github.com/MrKuenning/Photo-Date-Changer/releases
 - **Logo:** https://raw.githubusercontent.com/mrkuenning/Photo-Date-Changer/main/assets/icon.png
-- **Screenshot:** None
+- **Screenshot:** screenshots/photo-date-changer-screenshot.jpg
 - **Language:** Python
 - **Description:** A fast PyQt6 desktop tool for setting dates on old scanned photos—individually or in batches—by decade, year, month, or exact day. Makes organizing digitized family photo archives effortless when you only know an approximate era or year.
 - **Key Features:**
